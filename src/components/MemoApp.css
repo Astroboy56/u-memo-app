@@ -1,0 +1,938 @@
+.memo-app {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  color: #333333;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ふきだしスタイル */
+.speech-bubble {
+  position: fixed;
+  z-index: 1000;
+  animation: bubbleAppear 0.6s ease-out, bubbleFloat 4s ease-in-out 0.6s;
+  pointer-events: none;
+  transform-origin: center bottom;
+}
+
+.bubble-content {
+  background-color: #ffffff;
+  border: 2px solid #333333;
+  border-radius: 20px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-width: 300px;
+  min-width: 200px;
+  position: relative;
+}
+
+.bubble-content::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 20px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #333333;
+}
+
+.bubble-content::before {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 22px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid #ffffff;
+}
+
+.bubble-emoji {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.bubble-text {
+  font-size: 14px;
+  color: #333333;
+  font-weight: 500;
+  line-height: 1.3;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bubble-memo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.bubble-memo-title {
+  font-size: 14px;
+  color: #333333;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.3;
+}
+
+.bubble-memo-content {
+  font-size: 12px;
+  color: #666666;
+  font-weight: 400;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.4;
+  max-height: 60px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+@keyframes bubbleAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.7);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-5px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bubbleFloat {
+  0% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-8px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  75% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ヘッダー */
+.memo-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 72px;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 100%;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  background-color: #f8f8f8;
+  border-radius: 20px;
+  border: 1px solid #e0e0e0;
+  height: 40px;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.user-avatar .avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-avatar .avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e0e0e0;
+  color: #999999;
+  font-size: 16px;
+}
+
+.user-avatar .avatar-placeholder.hidden {
+  display: none;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.app-logo .logo-frame {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #333333;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.app-logo .logo-u {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333333;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.logout-button {
+  padding: 8px 16px;
+  background-color: #f5f5f5;
+  color: #333333;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-button:hover {
+  background-color: #e0e0e0;
+}
+
+/* メインコンテンツ */
+.memo-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* サイドバー */
+.memo-sidebar {
+  width: 300px;
+  background-color: #f8f8f8;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.view-memo-button,
+.create-memo-button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-width: 120px;
+  text-align: center;
+}
+
+.view-memo-button {
+  background-color: #333333;
+  color: #ffffff;
+  border: none;
+}
+
+.view-memo-button:hover {
+  background-color: #555555;
+  transform: scale(1.05);
+}
+
+.create-memo-button {
+  background-color: #ffffff;
+  color: #333333;
+  border: 2px solid #333333;
+}
+
+.create-memo-button:hover {
+  background-color: #f0f0f0;
+  transform: scale(1.05);
+}
+
+/* ふきだしスタイルのメモ一覧 */
+.memo-bubble-list {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.memo-bubble {
+  position: absolute;
+  cursor: grab;
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards, float var(--float-duration, 3s) ease-in-out infinite var(--float-delay, 0s);
+  opacity: 0;
+  transform: scale(0);
+}
+
+.memo-bubble:hover {
+  transform: scale(1.15) !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  z-index: 10;
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.memo-bubble:active {
+  cursor: grabbing;
+  transform: scale(1.08) !important;
+  transition: all 0.2s ease-out;
+}
+
+.memo-bubble.long-pressing {
+  animation: none !important;
+  transform: scale(1.1) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3) !important;
+  z-index: 20 !important;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-8px) rotate(0.5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-6px) rotate(-0.5deg);
+  }
+}
+
+.memo-bubble .bubble-content {
+  background-color: #ffffff;
+  border: 2px solid #333333;
+  border-radius: 30px;
+  padding: 20px 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  min-width: 120px;
+  max-width: 500px;
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: visible;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.memo-bubble:hover .bubble-content {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+  border-color: #555555;
+  background-color: #fafafa;
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.memo-bubble .bubble-content::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: var(--tail-x, 50%);
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 10px 0 10px;
+  border-color: #333333 transparent transparent transparent;
+  z-index: 2;
+}
+
+.memo-bubble .bubble-content::before {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: var(--tail-x, 50%);
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 8px 0 8px;
+  border-color: #ffffff transparent transparent transparent;
+  z-index: 3;
+}
+
+.bubble-memo-title {
+  font-size: 16px;
+  color: #333333;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.4;
+  word-wrap: break-word;
+  text-align: center;
+  white-space: normal;
+  overflow: visible;
+  max-width: 100%;
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.memo-bubble:hover .bubble-memo-title {
+  color: #222222;
+  font-weight: 700;
+  transform: scale(1.02);
+  transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* メモ作成フォーム */
+.memo-create-form {
+  padding: 20px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.memo-create-form .form-group {
+  margin-bottom: 20px;
+}
+
+.memo-create-form .form-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.memo-create-form .form-input,
+.memo-create-form .form-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #333333;
+  background-color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  box-sizing: border-box;
+}
+
+.memo-create-form .form-input:focus,
+.memo-create-form .form-textarea:focus {
+  outline: none;
+  border-color: #333333;
+}
+
+.memo-create-form .form-textarea {
+  resize: vertical;
+  flex: 1;
+  min-height: 300px;
+}
+
+.save-button {
+  width: 100%;
+  padding: 16px;
+  background-color: #333333;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.save-button:hover {
+  background-color: #555555;
+}
+
+/* メモ詳細表示 */
+.memo-detail {
+  padding: 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-header {
+  margin-bottom: 20px;
+}
+
+.back-button {
+  padding: 8px 16px;
+  background-color: #f0f0f0;
+  color: #333333;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.back-button:hover {
+  background-color: #e0e0e0;
+}
+
+.detail-content {
+  flex: 1;
+}
+
+.detail-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333333;
+  margin: 0 0 20px 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.detail-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333333;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  white-space: pre-wrap;
+}
+
+
+.search-container {
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #ffffff;
+  color: #333333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #333333;
+}
+
+.search-input::placeholder {
+  color: #999999;
+}
+
+/* メモリスト */
+.memo-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.memo-count {
+  text-align: center;
+  padding: 8px 20px;
+}
+
+.memo-count p {
+  font-size: 14px;
+  color: #666666;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: #999999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.empty-state p {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* メインエディター */
+.memo-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.memo-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.title-input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333333;
+  background-color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.title-input:focus {
+  outline: none;
+  border-color: #333333;
+}
+
+.memo-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333333;
+  margin: 0;
+  flex: 1;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-button {
+  padding: 8px 16px;
+  background-color: #333333;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.edit-button:hover {
+  background-color: #555555;
+}
+
+.editor-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.content-textarea {
+  flex: 1;
+  padding: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #333333;
+  background-color: #ffffff;
+  resize: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+}
+
+.content-textarea:focus {
+  outline: none;
+  border-color: #333333;
+}
+
+.content-display {
+  flex: 1;
+  padding: 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #333333;
+  background-color: #f8f8f8;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-y: auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.memo-meta {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  gap: 20px;
+}
+
+.memo-meta p {
+  font-size: 12px;
+  color: #999999;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ウェルカム画面 */
+.welcome-screen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.welcome-content {
+  text-align: center;
+  max-width: 400px;
+}
+
+.welcome-logo .logo-frame {
+  width: 80px;
+  height: 80px;
+  border: 2px solid #e0e0e0;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.welcome-logo .logo-u {
+  font-size: 48px;
+  font-weight: bold;
+  color: #e0e0e0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.welcome-content h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333333;
+  margin: 0 0 16px 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.welcome-content p {
+  font-size: 16px;
+  color: #666666;
+  margin: 0;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* スマートフォン専用 */
+.memo-content {
+  flex-direction: column;
+}
+
+.memo-sidebar {
+  width: 100%;
+  height: 180px;
+  border-right: none;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.memo-list {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px;
+  gap: 8px;
+}
+
+.memo-item {
+  min-width: 180px;
+  margin-bottom: 0;
+}
+
+.memo-editor {
+  padding: 12px;
+}
+
+.editor-header {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.title-input {
+  font-size: 18px;
+}
+
+.memo-title {
+  font-size: 18px;
+}
+
+.content-textarea {
+  font-size: 16px; /* iOS Safari のズーム防止 */
+}
+
+.memo-meta {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.memo-header {
+  padding: 12px 16px;
+}
+
+.app-title {
+  font-size: 18px;
+}
+
+.sidebar-header {
+  padding: 16px;
+}
+
+.welcome-content h2 {
+  font-size: 20px;
+}
+
+.welcome-content p {
+  font-size: 14px;
+}
+
+.bubble-content {
+  max-width: 120px;
+  padding: 8px 10px;
+}
+
+.bubble-text {
+  font-size: 11px;
+}
+
+.bubble-emoji {
+  font-size: 14px;
+}
+
+/* スマートフォン用のレスポンシブ調整 */
+@media (max-width: 768px) {
+  .memo-header {
+    padding: 12px 16px;
+    min-height: 64px;
+  }
+  
+  .app-logo .logo-frame {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .app-logo .logo-u {
+    font-size: 20px;
+  }
+  
+  .user-profile {
+    height: 36px;
+    padding: 2px 10px;
+  }
+  
+  .user-avatar {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .username {
+    font-size: 13px;
+  }
+  
+  .logout-button {
+    height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
